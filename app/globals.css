@@ -483,46 +483,6 @@ h3 {
 	opacity: 0.4;
 }
 
-/* ————— Rotating descriptors ————— */
-.rotator-row {
-	display: flex;
-	align-items: baseline;
-	gap: 12px;
-	margin-top: 22px;
-	font-family: var(--mono);
-	font-size: 13.5px;
-	letter-spacing: 0.02em;
-}
-
-.rotator-prefix {
-	color: var(--ink-soft);
-	text-transform: uppercase;
-	font-size: 11px;
-	letter-spacing: 0.14em;
-}
-
-.rotator {
-	position: relative;
-	display: inline-block;
-	overflow: hidden;
-	vertical-align: bottom;
-	color: var(--lav-ink);
-}
-
-.rotator-sizer {
-	visibility: hidden;
-	white-space: nowrap;
-	display: inline-block;
-}
-
-.rotator-line {
-	position: absolute;
-	left: 0;
-	top: 0;
-	white-space: nowrap;
-	transform: translateY(120%);
-}
-
 .nav-links {
 	display: flex;
 	gap: 34px;
@@ -979,14 +939,6 @@ h3 {
 		max-width: 420px;
 		margin: 0 auto;
 	}
-}
-
-/* ————— Pull quote ————— */
-.pull-quote {
-	max-width: 21em;
-	line-height: 1.2;
-	font-weight: 620;
-	letter-spacing: -0.025em;
 }
 
 /* ————— Footer (light) ————— */

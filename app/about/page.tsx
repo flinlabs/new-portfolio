@@ -24,28 +24,27 @@ export default function About() {
 			<div className="about-grid">
 				<div>
 					<Reveal as="p" lines className="about-lede">
-						My projects range from IEEE-published research, to AI tools that real teams
-						use, to a conservation nonprofit I started from scratch. What ties them
-						together is access: each one takes information that was stuck in a system, a
-						price tag, or a hundred scattered guides, and hands it to the people who
-						need it.
+						I build AI products that make hard-to-reach information accessible.
+						I&rsquo;ve built a RAG system over 880 commercial leases at Empire State
+						Realty Trust, started a rent comp startup called CompLens, published
+						research in IEEE Xplore, and founded an ocean conservation nonprofit.
 					</Reveal>
 					<Reveal delay={0.1}>
 						<div className="about-body">
 							<p>
-								I&rsquo;m studying Economics and Data Science at UC Berkeley. The
-								coursework builds the quantitative foundation, but most of what
-								I&rsquo;ve learned came from building real things and figuring out
-								what I got wrong.
+								My focus is AI product work. I like taking a problem from the first
+								conversation with the people who have it through to a tool they use,
+								and I have done that as an intern, as a founder, and on my own
+								projects. At CGP Group I shadowed recruiters and mapped their workflow
+								before building CANDI. At Skyline I owned the product requirements as
+								well as the engineering. At ESRT I presented the architecture and
+								rollout plan to leadership alongside the working prototype.
 							</p>
 							<p>
-								I love connecting people and ideas. My best work happens when there&rsquo;s a
-								spreadsheet and a real conversation in the same room.
-							</p>
-							<p>
-								On AI: I use it to move faster and go deeper. It handles the
-								repetitive work so I can focus on what actually needs a person.
-								I&rsquo;m not interested in replacing judgment or real conversation.
+								I also make things because I enjoy it. I built a team builder for
+								Morimens, a game I play, and I draw original characters based on
+								Chinese folklore. Right now I am building CompLens, my real estate
+								startup.
 							</p>
 						</div>
 					</Reveal>

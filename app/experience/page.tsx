@@ -14,11 +14,6 @@ export default function ExperienceIndexPage() {
 				<Reveal as="h1" lines className="display-lg">
 					Experience
 				</Reveal>
-				<Reveal delay={0.15}>
-					<p className="body-lg muted" style={{ marginTop: 18, maxWidth: "48ch" }}>
-						The complete record, most recent first. Every row opens the full story.
-					</p>
-				</Reveal>
 			</div>
 			<Reveal delay={0.05}>
 				<ExperienceIndex items={items} compact />
