@@ -36,11 +36,8 @@ export default function Home() {
 					</div>
 					<div className="hero-fact">
 						<p className="label">Currently</p>
-						<p>
-							Founder
-							<br />
-							CompLens
-						</p>
+						<p>Founder of CompLens</p>
+						<p style={{ marginTop: 6, maxWidth: "30ch", textWrap: "balance" }}>Leading a cohort of student entrepreneurs at UC Berkeley SCET</p>
 					</div>
 					<div className="hero-fact">
 						<p className="label">Find me</p>
