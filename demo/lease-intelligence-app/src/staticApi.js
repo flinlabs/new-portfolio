@@ -316,6 +316,18 @@ function expLine(L) {
   return lines[lines.length - 1] || null;
 }
 
+// "A, B, and C" with a serial comma.
+function joinAnd(items) {
+  if (items.length < 3) return items.join(" and ");
+  return items.slice(0, -1).join(", ") + ", and " + items[items.length - 1];
+}
+
+// A lead sentence followed by one bullet per item, so answers read as a
+// sentence plus a list rather than a long colon-and-semicolon run.
+function withList(lead, parts, more = 0) {
+  return lead + "\n" + parts.map((p) => "\u2022 " + p).join("\n") + (more > 0 ? `\n\u2026and ${more} more` : "");
+}
+
 function tenantAnswer(L, cite) {
   const out = [];
   const expLn = expLine(L);
@@ -327,16 +339,17 @@ function tenantAnswer(L, cite) {
   }
   if (L.security_deposit) {
     const dep = findLine(L.lease_id, ["security deposit"]) || findLine(L.lease_id, ["deposit"]);
-    out.push(`Security deposit: ${L.security_deposit}${cite(L, dep)}.`);
+    const depText = L.security_deposit.replace(/^Letter of Credit/i, "a letter of credit").replace(/^Cash deposit/i, "a cash deposit");
+    out.push(`The security deposit is ${depText}${cite(L, dep)}.`);
   }
   if (L.holdover_rate) {
     const h = findLine(L.lease_id, ["holdover"]);
-    out.push(`Holdover: ${L.holdover_rate}${cite(L, h)}.`);
+    out.push(`The holdover rate is ${L.holdover_rate}${cite(L, h)}.`);
   }
   const opts = [["Renewal", L.has_renewal, "renewal"], ["Expansion", L.has_expansion, "expansion"], ["ROFR", L.has_rofr, "rofr"], ["ROFO", L.has_rofo, "rofo"], ["Termination", L.has_termination, "termination"]].filter(([, on]) => on);
   if (opts.length) {
     const first = findLine(L.lease_id, [opts[0][2]], ["option", "right"]);
-    out.push(`Tenant options on record: ${opts.map(([n]) => n).join(", ")}${cite(L, first)}.`);
+    out.push(`Options on record are ${joinAnd(opts.map(([n]) => n))}${cite(L, first)}.`);
   }
   return out.join(" ");
 }
@@ -369,9 +382,9 @@ function structuredAsk(query, scope, opts = {}) {
     });
     const more = pool.filter((l) => l[topKey[1]]).length - leaders.length;
     return reply(
-      `${topName} is the most common tenant option \u2014 ${topN} of ${pool.length} leases. Full breakdown: ` +
-      counts.map(([n, c]) => `${n} ${c}`).join(", ") + ". " +
-      `${topName} leases include: ` + parts.join("; ") + (more > 0 ? ` \u2026and ${more} more.` : "."),
+      `${topName} is the most common tenant option, held by ${topN} of ${pool.length} leases. ` +
+      `By option, the counts are ${joinAnd(counts.map(([n, c]) => `${n} ${c}`))}.\n\n` +
+      withList(`Leases with a ${topName} option`, parts, more),
       leaders);
   }
 
@@ -387,8 +400,7 @@ function structuredAsk(query, scope, opts = {}) {
         const dl = findLine(l.lease_id, [needle], ["deadline", "exercise", "window"]);
         return `${disp(l.tenant)} (${l.property_short || l.property})${dl ? " \u2014 " + dl.value : ""}${cite(l, ln || dl)}`;
       });
-      const more = hits.length > 8 ? ` \u2026and ${hits.length - 8} more.` : "";
-      return reply(`${hits.length} lease${hits.length > 1 ? "s" : ""} carry a ${name} option: ` + parts.join("; ") + "." + more, hits);
+      return reply(withList(`${hits.length} lease${hits.length > 1 ? "s carry" : " carries"} a ${name} option.`, parts, hits.length - 8), hits);
     }
   }
 
@@ -401,7 +413,7 @@ function structuredAsk(query, scope, opts = {}) {
       const amt = amtLn && (amtLn.value.match(/\$[\d,]+(?:\.\d+)?/) || [])[0];
       return `${disp(l.tenant)} (${l.property_short || l.property})${amt ? " \u2014 " + amt : " \u2014 amount not stated"}${cite(l, citeLn)}`;
     });
-    return reply(`${hits.length} lease${hits.length > 1 ? "s hold" : " holds"} a letter of credit: ` + parts.join("; ") + ".", hits);
+    return reply(withList(`${hits.length} lease${hits.length > 1 ? "s hold" : " holds"} a letter of credit.`, parts), hits);
   }
 
   if (q.includes("holdover")) {
@@ -410,8 +422,8 @@ function structuredAsk(query, scope, opts = {}) {
       const h = findLine(l.lease_id, ["holdover"]);
       return `${disp(l.tenant)} (stated term ended ${fmtD(l.expiration_date)}${l.holdover_rate ? ", holdover " + l.holdover_rate : ""})${cite(l, h)}`;
     });
-    const head = inHold.length ? `${inHold.length} lease${inHold.length > 1 ? "s show" : " shows"} an expired stated term in the abstracts: ` + parts.join("; ") + "." : "No leases in scope are past their stated expiration.";
-    return reply(head + " Verify against amendments before acting \u2014 renewals may postdate the abstract.", inHold);
+    const head = inHold.length ? withList(`${inHold.length} lease${inHold.length > 1 ? "s show" : " shows"} an expired stated term in the abstracts.`, parts, inHold.length - 8) + "\n\n" : "No leases in scope are past their stated expiration. ";
+    return reply(head + "Verify against amendments before acting, since renewals may postdate the abstract.", inHold);
   }
 
   if (/expir|ending|end date/.test(q)) {
@@ -421,8 +433,7 @@ function structuredAsk(query, scope, opts = {}) {
     if (!hits.length) return reply("No leases in scope expire within that window.", []);
     const parts = hits.slice(0, 8).map((l) =>
       `${disp(l.tenant)} \u2014 ${fmtD(l.expiration_date)} (${l.days_to_expiry}d)${cite(l, expLine(l))}`);
-    const more = hits.length > 8 ? ` \u2026and ${hits.length - 8} more.` : "";
-    return reply(`${hits.length} lease${hits.length > 1 ? "s" : ""} expire in the next ${Math.round(horizon / 30)} months: ` + parts.join("; ") + "." + more, hits);
+    return reply(withList(`${hits.length} lease${hits.length > 1 ? "s expire" : " expires"} in the next ${Math.round(horizon / 30)} months.`, parts, hits.length - 8), hits);
   }
 
   if (/rent|psf|fee|step/.test(q)) {
@@ -431,9 +442,8 @@ function structuredAsk(query, scope, opts = {}) {
       if (f.period_start && f.period_start > t) { steps.push({ l, f }); break; }
     steps.sort((a, b) => a.f.period_start.localeCompare(b.f.period_start));
     if (!steps.length) return reply("No dated rent steps are upcoming in the parsed schedules for this scope.", []);
-    const parts = steps.slice(0, 8).map(({ l, f }) => `${disp(l.tenant)} \u2014 ${fmtD(f.period_start)} to ${fmtM(f.monthly_amt)}/mo${cite(l, { ...f, field_label: "Fee Schedule \u2014 Step", value: `${fmtD(f.period_start)}: ${fmtM(f.monthly_amt)}/month` })}`);
-    const more = steps.length > 8 ? ` \u2026and ${steps.length - 8} more.` : "";
-    return reply(`${steps.length} upcoming rent step${steps.length > 1 ? "s" : ""}: ` + parts.join("; ") + "." + more, steps.map((s) => s.l));
+    const parts = steps.slice(0, 8).map(({ l, f }) => `${disp(l.tenant)} \u2014 ${fmtD(f.period_start)} to ${fmtM(f.monthly_amt)}/mo${cite(l, { ...f, field_label: "Fee Schedule \u2014 Step", value: `${fmtM(f.monthly_amt)}/month from ${fmtD(f.period_start)}` })}`);
+    return reply(withList(`${steps.length} upcoming rent step${steps.length > 1 ? "s" : ""}.`, parts, steps.length - 8), steps.map((s) => s.l));
   }
 
   // Only fire the property lookup when the question names a real property
@@ -452,7 +462,7 @@ function structuredAsk(query, scope, opts = {}) {
     });
     if (propHit.length && propHit.length < pool.length) {
       const parts = propHit.slice(0, 12).map((l) => `${disp(l.tenant)} (${l.lease_type || "?"}, expires ${fmtD(l.expiration_date)})${cite(l, expLine(l))}`);
-      return reply(`${propHit.length} lease${propHit.length > 1 ? "s" : ""} at that property: ` + parts.join("; ") + ".", propHit);
+      return reply(withList(`${propHit.length} lease${propHit.length > 1 ? "s" : ""} at that property.`, parts, propHit.length - 12), propHit);
     }
   }
 
