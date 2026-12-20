@@ -19,6 +19,30 @@ export type Experience = {
 
 export const experiences: Experience[] = [
 	{
+		slug: "iir",
+		title: "Program Lead",
+		company: "Innovators in Residence (UC Berkeley SCET)",
+		tag: "Leadership · Design · Entrepreneurship",
+		period: "Aug 2026 – Present",
+		summary: "Leading the Spring 2027 cohort of Innovators in Residence, an application-only program at UC Berkeley SCET for students who are already building startups.",
+		overview: "Innovators in Residence (IIR) is an application-only DeCal at UC Berkeley's Sutardja Center for Entrepreneurship & Technology (SCET), for students who are already building startups or have worked at a VC firm, incubator, or Challenge Lab. It is modeled on the Entrepreneur in Residence roles at venture firms. I was selected to lead the Spring 2027 cohort, and I designed and built the program's website, branding, and application process.",
+		responsibilities: [
+			"Recruit and interview prospective members and mentors for the Spring 2027 cohort, and facilitate the program's student-run course.",
+			"Designed and built the program website, including the program overview, an event archive with photo galleries, a mentor and speaker sign-up, and a monthly newsletter sign-up.",
+			"Hand-drew the clock tower illustration at the center of the program's logo, and carried its navy and gold identity across the website, application forms, newsletter, and link previews.",
+			"Designed the application process, with an early-bird round, a final deadline, interview weeks, and decision dates for each round.",
+			"Recruited judges and mentors for the #SFTechWeek Innovation Intelligence Hackathon, an official a16z SF Tech Week event run with DECODE.",
+		],
+		achievements: [
+			"Launched the program website, built to meet campus accessibility and privacy requirements.",
+			"Opened applications for the Spring 2027 cohort, with early-bird and final rounds.",
+			"Helped bring judges and mentors to the Innovation Intelligence Hackathon, which ended in a Demo Day at UC Berkeley on October 11, 2026.",
+		],
+		skills: ["Program leadership", "Recruiting & interviewing", "Web design", "Brand identity", "Illustration", "HTML / CSS / JavaScript", "Vercel", "Tally", "beehiiv"],
+		website: "https://innovators-in-residence.vercel.app",
+		websiteLabel: "IIR Website",
+	},
+	{
 		slug: "esrt",
 		logo: "/esrt-logo.png",
 		title: "AI Tools Intern",

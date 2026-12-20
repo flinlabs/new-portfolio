@@ -5,6 +5,7 @@ import type { WorkItem } from "@/components/home/WorkIndex"
 // Row colors, pinned per slug so they survive reordering. Projects use the
 // same wash as their card on the Projects page.
 const experienceColor: Record<string, string> = {
+	iir: "var(--butter)",
 	esrt: "var(--mint)",
 	skydeck: "var(--powder)",
 	cgp: "var(--blush)",
@@ -62,11 +63,11 @@ export function projectItem(slug: string): WorkItem {
 
 // The home page's selected work, in the owner's chosen order.
 export const selectedWork: WorkItem[] = [
+	experienceItem("iir"),
 	experienceItem("esrt"),
 	projectItem("morimens-team-builder"),
 	experienceItem("skydeck"),
 	projectItem("complens"),
-	projectItem("characters"),
 ]
 
 export const allExperience: WorkItem[] = experiences.map(e => experienceItem(e.slug))
