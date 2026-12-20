@@ -31,6 +31,9 @@ export type Project = {
 	awards?: string
 	links?: { label: string; url: string }[]
 	thumbnail?: string
+	// The photo for the card and the detail sidebar. When set, it is not part of
+	// `images`, so the article shows only the other shots.
+	cover?: string
 	images?: string[]
 	/** art-forward layout: replaces problem/approach/outcomes with captioned sections */
 	gallery?: GallerySection[]
@@ -239,7 +242,8 @@ export const projects: Project[] = [
 		links: [
 			{ label: "Research Paper", url: "https://ieeexplore.ieee.org/document/10347506" },
 		],
-		images: ["/walsea-rov.jpg"],
+		cover: "/walsea-rov.jpg",
+		images: ["/walsea-survey.jpg", "/walsea-urchins.jpg"],
 	},
 	{
 		slug: "urchin-camera",
@@ -267,6 +271,6 @@ export const projects: Project[] = [
 		links: [
 			{ label: "See Abstract", url: "https://docs.google.com/document/d/1Fm0MtHLB4b5l-ydHrzrUPMOUSWRXsZChAUHnEgSGvBY/edit?usp=drivesdk" },
 		],
-		images: ["/urchin-camera.jpg"],
+		cover: "/urchin-camera.jpg",
 	},
 ]

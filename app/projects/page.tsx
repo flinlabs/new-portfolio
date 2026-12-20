@@ -48,12 +48,19 @@ export default function ProjectsPage() {
 						>
 							<span className="card-inner">
 								<span className="card-wash" aria-hidden="true" />
-								{p.images?.[0] ? (
-									<Image src={p.images[0]} alt={p.title} width={800} height={600} className="card-photo" />
+								{(p.cover ?? p.images?.[0]) ? (
+									<Image
+										src={(p.cover ?? p.images?.[0])!}
+										alt={p.title}
+										width={800}
+										height={600}
+										className="card-photo"
+										sizes={features[p.slug] ? "(max-width: 700px) 92vw, (max-width: 1100px) 92vw, 40vw" : "(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"}
+									/>
 								) : (
 									p.thumbnail && <Image src={p.thumbnail} alt="" width={40} height={40} className="card-logo" />
 								)}
-								<h3>{p.title}</h3>
+								<h2>{p.title}</h2>
 								<p>{p.summary}</p>
 								<span className="card-meta">
 									<span>{p.period}</span>

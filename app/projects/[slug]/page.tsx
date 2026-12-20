@@ -17,6 +17,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 	const project = projects[index]
 	const next = projects[(index + 1) % projects.length]
 	const hasDemo = slug === "lease-intelligence"
+	const cover = project.cover ?? project.images?.[0]
 
 	return (
 		<main className="container">
@@ -44,11 +45,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
 				<aside className="detail-aside" aria-label="Details">
 					<Reveal delay={0.15} className="detail-top">
-						{project.images?.[0] && (
+						{cover && (
 							<div className="detail-photo">
 								<span className="snap-tape snap-tape-l" aria-hidden="true" />
 								<span className="snap-tape snap-tape-r" aria-hidden="true" />
-								<Image src={project.images[0]} alt="" width={800} height={600} sizes="(max-width: 1100px) 90vw, 330px" />
+								<Image src={cover} alt="" width={800} height={600} sizes="(max-width: 1100px) 90vw, 330px" />
 							</div>
 						)}
 						<dl className="detail-facts">
@@ -183,7 +184,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 						</Reveal>
 					)}
 
-					{project.images && !hasDemo && !project.gallery && (
+					{project.images && project.images.length > 0 && !hasDemo && !project.gallery && (
 						<Reveal className="article-section detail-shots">
 							{project.images.map(src => (
 								<div key={src} className="detail-shot">

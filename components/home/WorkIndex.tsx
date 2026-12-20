@@ -84,7 +84,7 @@ export default function WorkIndex({ items, compact = false }: { items: WorkItem[
 	}, [items])
 
 	return (
-		<div className={compact ? undefined : "exp-layout"}>
+		<div className={compact ? "exp-compact" : "exp-layout"}>
 			<div ref={listRef} className="exp-list">
 				{items.map((item, i) => (
 					<TransitionLink
@@ -94,9 +94,10 @@ export default function WorkIndex({ items, compact = false }: { items: WorkItem[
 						onNavigate={() => setActive(i)}
 					>
 						<span className="exp-row-flood" style={{ background: item.color }} aria-hidden="true" />
-						{!compact && (
+						{item.image && (
 							// Phones have no hover, so each row carries its own polaroid there.
-							// Hidden on wider screens, where the sticky preview does this job.
+							// Hidden on wider screens, where the sticky preview (or, on the
+							// Experience page, nothing) does this job.
 							<span className={`exp-row-thumb ${item.fit === "contain" ? "is-screenshot" : ""}`} aria-hidden="true">
 								<span className="exp-row-thumb-frame" style={{ background: item.color }}>
 									<Image src={item.image} alt="" fill sizes="(max-width: 900px) 92vw, 1px" style={{ objectFit: item.fit ?? "cover" }} />

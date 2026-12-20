@@ -575,7 +575,7 @@ h3 {
 	flex: 1;
 }
 
-.project-card h3 {
+.project-card h2 {
 	font-size: clamp(19px, 1.6vw, 22px);
 	font-weight: 640;
 	letter-spacing: -0.02em;
@@ -619,7 +619,7 @@ h3 {
 	object-position: left top;
 }
 
-.project-cell.is-feature h3 {
+.project-cell.is-feature h2 {
 	font-size: clamp(22px, 2vw, 28px);
 	margin-top: 6px;
 }
@@ -707,7 +707,7 @@ h3 {
 	font-size: 10.5px;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: rgba(27, 26, 23, 0.45);
+	color: var(--ink-soft);
 }
 
 .project-card .card-meta span:last-child {
@@ -1188,7 +1188,8 @@ h3 {
 	}
 
 	/* the row lets its polaroid's tape and shadow show */
-	.exp-layout .exp-row {
+	.exp-layout .exp-row,
+	.exp-compact .exp-row {
 		overflow: visible;
 		padding-top: 34px;
 	}

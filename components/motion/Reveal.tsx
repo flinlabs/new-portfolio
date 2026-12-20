@@ -47,6 +47,10 @@ export default function Reveal({ children, lines = false, delay = 0, className, 
 						type: "lines",
 						mask: "lines",
 						autoSplit: true,
+						// Only whole lines are split, so the text stays readable as is.
+						// The default ("auto") puts aria-label on the element, which is
+						// not allowed on a <p>.
+						aria: "none",
 						onSplit: self =>
 							gsap.from(self.lines, {
 								yPercent: 115,
