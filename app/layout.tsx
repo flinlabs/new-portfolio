@@ -4,9 +4,7 @@ import "./globals.css"
 import Nav from "@/components/Nav"
 import BackToTop from "@/components/BackToTop"
 import Footer from "@/components/Footer"
-import Preloader from "@/components/motion/Preloader"
 import SmoothScroll from "@/components/motion/SmoothScroll"
-import Cursor from "@/components/motion/Cursor"
 import { TransitionProvider } from "@/components/motion/PageTransition"
 import { Analytics } from "@vercel/analytics/next"
 
@@ -53,13 +51,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 	return (
 		<html lang="en" className={`${archivo.variable} ${plexMono.variable}`}>
 			<body>
-				<Preloader />
 				<TransitionProvider nav={<><Nav /><BackToTop /></>}>
 					{children}
 					<Footer />
 				</TransitionProvider>
 				<SmoothScroll />
-				<Cursor />
 				<div className="grain" aria-hidden="true" />
 				<Analytics />
 			</body>

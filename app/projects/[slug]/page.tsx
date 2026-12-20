@@ -21,7 +21,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 		<main className="container">
 			<div className="page-head" style={{ maxWidth: 900 }}>
 				<Reveal>
-					<TransitionLink href="/projects" label="Projects" className="back-link">
+					<TransitionLink href="/projects" className="back-link">
 						<span aria-hidden="true">&larr;</span> Projects
 					</TransitionLink>
 				</Reveal>
@@ -152,7 +152,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 				)}
 			</div>
 
-			<TransitionLink href={`/projects/${next.slug}`} label={next.title} className="next-link">
+			<TransitionLink href={`/projects/${next.slug}`} className="next-link">
 				<span className="label" style={{ display: "block", marginBottom: 12 }}>
 					Next project
 				</span>

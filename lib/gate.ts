@@ -1,24 +1,8 @@
-// Two gates keep entrance animations honest:
-// - loadGate: resolves when the preloader finishes (or immediately if skipped)
-// - navGate: re-armed on every curtain cover, resolves as the curtain lifts,
-//   so above-the-fold reveals never play hidden behind it.
-let loadDone = false
-let resolveLoad: () => void
-
-export const loadGate: Promise<void> =
-	typeof window === "undefined"
-		? Promise.resolve()
-		: new Promise(res => {
-				resolveLoad = res
-			})
-
-export function openLoadGate() {
-	if (loadDone) return
-	loadDone = true
-	resolveLoad?.()
-}
-
-let navPromise: Promise<void> = typeof window === "undefined" ? Promise.resolve() : loadGate
+// navGate keeps entrance animations honest: it is re-armed when a page
+// transition starts and resolves as the new page fades in, so above-the-fold
+// reveals never play while the page is still hidden. On first load it is
+// already open.
+let navPromise: Promise<void> = Promise.resolve()
 let resolveNav: (() => void) | null = null
 
 export function armNavGate() {
@@ -34,16 +18,4 @@ export function openNavGate() {
 
 export function navGate(): Promise<void> {
 	return navPromise
-}
-
-export const PRELOAD_KEY = "fl-preloaded"
-
-export function preloaderWillRun(): boolean {
-	if (typeof window === "undefined") return false
-	if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false
-	try {
-		return sessionStorage.getItem(PRELOAD_KEY) === null
-	} catch {
-		return false
-	}
 }

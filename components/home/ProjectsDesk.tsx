@@ -92,7 +92,6 @@ export default function ProjectsDesk() {
 			{/* CompLens: the big polaroid */}
 			<TransitionLink
 				href="/projects/complens"
-				label="CompLens"
 				className="desk-card desk-card-polaroid"
 				style={{ left: "1%", top: 30, width: "min(360px, 33%)", zIndex: 2 }}
 				data-rot={-3.4}
@@ -114,7 +113,6 @@ export default function ProjectsDesk() {
 			{/* WAL-SEA: small polaroid */}
 			<TransitionLink
 				href="/projects/walsea"
-				label="WAL-SEA"
 				className="desk-card desk-card-polaroid"
 				style={{ left: "40%", top: 0, width: "min(290px, 26%)" }}
 				data-rot={1.8}
@@ -136,7 +134,6 @@ export default function ProjectsDesk() {
 			{/* CANDI: lavender sticky */}
 			<TransitionLink
 				href="/projects/candi"
-				label="CANDI"
 				className="desk-card desk-card-tint"
 				style={{ right: "2%", top: 40, width: "min(300px, 27%)" }}
 				data-rot={-2.4}
@@ -157,7 +154,6 @@ export default function ProjectsDesk() {
 			{/* Lease Intelligence: polaroid with the dashboard shot */}
 			<TransitionLink
 				href="/projects/lease-intelligence"
-				label="Lease Intelligence"
 				className="desk-card desk-card-polaroid"
 				style={{ left: "37%", top: 290, width: "min(340px, 31%)", zIndex: 3 }}
 				data-rot={2.8}
@@ -179,7 +175,6 @@ export default function ProjectsDesk() {
 			{/* Morimens: polaroid with the lineup board */}
 			<TransitionLink
 				href="/projects/morimens-team-builder"
-				label="Morimens Team Builder"
 				className="desk-card desk-card-polaroid"
 				style={{ right: "0%", top: 380, width: "min(300px, 27%)", zIndex: 2 }}
 				data-rot={2}
@@ -201,7 +196,6 @@ export default function ProjectsDesk() {
 			{/* ESRT: butter sticky */}
 			<TransitionLink
 				href="/experience/esrt"
-				label="Empire State Realty Trust"
 				className="desk-card desk-card-tint"
 				style={{ left: "3%", top: 590, width: "min(310px, 28%)", zIndex: 2 }}
 				data-rot={-1.8}
@@ -231,10 +225,10 @@ export default function ProjectsDesk() {
 							More work
 						</span>
 						<span className="desk-note-list">
-							<TransitionLink href="/experience/skydeck" label="Skyline" className="desk-note-row">
+							<TransitionLink href="/experience/skydeck" className="desk-note-row">
 								Voice agent for broker qualification calls <span>&#8599;</span>
 							</TransitionLink>
-							<TransitionLink href="/experience/loeb" label="Loeb.nyc" className="desk-note-row">
+							<TransitionLink href="/experience/loeb" className="desk-note-row">
 								Due diligence on seven startups <span>&#8599;</span>
 							</TransitionLink>
 						</span>
