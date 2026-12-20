@@ -63,7 +63,7 @@ export const projects: Project[] = [
 			{ label: "complens-ai.vercel.app", url: "https://complens-ai.vercel.app/" },
 		],
 		thumbnail: "/complens-logo.png",
-		images: ["/complens-app.png", "/complens-comps.png", "/complens-neighborhood.png"],
+		images: ["/complens-app.webp", "/complens-comps.webp", "/complens-neighborhood.webp"],
 	},
 	{
 		slug: "morimens-team-builder",
@@ -93,7 +93,7 @@ export const projects: Project[] = [
 			{ label: "morimens-team-builder.vercel.app", url: "https://morimens-team-builder.vercel.app" },
 			{ label: "GitHub", url: "https://github.com/flinlabs/morimens-team-builder" },
 		],
-		images: ["/morimens-team.png", "/morimens-inventory.png"],
+		images: ["/morimens-team.webp", "/morimens-inventory.webp"],
 	},
 	{
 		slug: "characters",
@@ -181,7 +181,7 @@ export const projects: Project[] = [
 		],
 		tech: "Claude (Anthropic API), Harvey Agents + Playbooks, FastAPI, React, Azure App Service, Entra ID, Yardi.",
 		thumbnail: "/lease-intelligence-logo.png",
-		images: ["/lease-intelligence-app.png"],
+		images: ["/lease-intelligence-app.webp"],
 	},
 	{
 		slug: "candi",
@@ -210,7 +210,7 @@ export const projects: Project[] = [
 			{ label: "Chrome Extension (GitHub)", url: "https://github.com/flinlabs/candi-recruitment-extension" },
 		],
 		thumbnail: "/candi-logo.png",
-		images: ["/candi-app.png"],
+		images: ["/candi-app.webp"],
 	},
 	{
 		slug: "walsea",
