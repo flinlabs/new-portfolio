@@ -1,5 +1,6 @@
 import { experiences } from "@/data/experiences"
 import { notFound } from "next/navigation"
+import Image from "next/image"
 import TagChips from "@/components/TagChips"
 import Reveal from "@/components/motion/Reveal"
 import { TransitionLink } from "@/components/motion/PageTransition"
@@ -40,8 +41,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
 						<div className="detail-photo">
 							<span className="snap-tape snap-tape-l" aria-hidden="true" />
 							<span className="snap-tape snap-tape-r" aria-hidden="true" />
-							{/* eslint-disable-next-line @next/next/no-img-element */}
-							<img src={`/${exp.slug}-photo.jpg`} alt="" />
+							<Image src={`/${exp.slug}-photo.jpg`} alt="" width={800} height={600} sizes="(max-width: 1100px) 90vw, 320px" priority />
 						</div>
 						<dl className="detail-facts">
 							<div>

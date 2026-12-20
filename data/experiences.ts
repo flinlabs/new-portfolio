@@ -36,7 +36,7 @@ export const experiences: Experience[] = [
 		achievements: [
 			"Launched the program website, built to meet campus accessibility and privacy requirements.",
 			"Opened applications for the Spring 2027 cohort, with early-bird and final rounds.",
-			"Helped bring judges and mentors to the Innovation Intelligence Hackathon, which ended in a Demo Day at UC Berkeley on October 11, 2026.",
+			"The Innovation Intelligence Hackathon drew 24 teams across five tracks and ended in a Demo Day at UC Berkeley on October 11, 2026.",
 		],
 		skills: ["Program leadership", "Recruiting & interviewing", "Web design", "Brand identity", "Illustration", "HTML / CSS / JavaScript", "Vercel", "Tally", "beehiiv"],
 		website: "https://innovators-in-residence.vercel.app",

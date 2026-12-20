@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Reveal from "@/components/motion/Reveal"
 
 export const metadata: Metadata = { title: "About" }
@@ -10,7 +11,6 @@ const skills: Record<string, string[]> = {
 	"Domain": ["Commercial real estate", "Venture capital", "AI product development", "Financial modeling", "Market research", "Due diligence", "Prompt engineering"],
 }
 
-const coursework = ["Data Structures & Algorithms (CS 61B)", "Data Analysis & Modeling", "Linear Algebra", "Probability & Statistics"]
 
 export default function About() {
 	return (
@@ -55,8 +55,7 @@ export default function About() {
 						<div className="exp-snapshot about-snapshot">
 							<span className="snap-tape snap-tape-l" />
 							<span className="snap-tape snap-tape-r" />
-							{/* eslint-disable-next-line @next/next/no-img-element */}
-							<img src="/faye-portrait.jpg" alt="Faye Lin" />
+							<Image src="/faye-portrait.jpg" alt="Faye Lin" width={1000} height={1000} sizes="(max-width: 900px) 82vw, 330px" priority />
 						</div>
 					</Reveal>
 					<Reveal className="article-section" style={{ paddingTop: 0, borderTop: "none" }}>
@@ -65,13 +64,6 @@ export default function About() {
 						<p className="muted" style={{ fontSize: 14, marginTop: 4 }}>
 							BA Data Science &middot; BA Economics &middot; Expected May 2028
 						</p>
-						<div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 18 }}>
-							{coursework.map(c => (
-								<span key={c} className="chip">
-									{c}
-								</span>
-							))}
-						</div>
 					</Reveal>
 
 					{Object.entries(skills).map(([category, items]) => (
