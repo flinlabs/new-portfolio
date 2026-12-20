@@ -282,12 +282,6 @@ h3 {
 	color: var(--ink);
 }
 
-/* ————— Brand motif ————— */
-.desk-stamp {
-	color: var(--ink);
-	opacity: 0.4;
-}
-
 .nav-links {
 	display: flex;
 	gap: 34px;
@@ -518,6 +512,21 @@ h3 {
 	object-fit: cover;
 }
 
+/* screenshots sit whole inside the frame on the row's pastel */
+.exp-preview-slide.is-screenshot img {
+	inset: 16px !important;
+	width: calc(100% - 32px) !important;
+	height: calc(100% - 32px) !important;
+}
+
+.work-more {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 32px;
+	margin-top: 28px;
+	font-size: 15px;
+}
+
 .exp-preview-caption {
 	min-height: 54px;
 	display: flex;
@@ -548,13 +557,13 @@ h3 {
 	display: block;
 }
 
-.project-card .desk-card-inner {
+.project-card .card-inner {
 	position: relative;
 	overflow: hidden;
 	transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
 }
 
-.project-card:hover .desk-card-inner {
+.project-card:hover .card-inner {
 	transform: translateY(-8px) scale(1.02);
 	box-shadow: 0 30px 60px -24px rgba(60, 52, 38, 0.5);
 }
@@ -574,12 +583,12 @@ h3 {
 	transform: scaleY(1);
 }
 
-.project-card .desk-card-inner > *:not(.card-wash) {
+.project-card .card-inner > *:not(.card-wash) {
 	position: relative;
 	z-index: 1;
 }
 
-.project-card .desk-card-meta {
+.project-card .card-meta {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -591,55 +600,17 @@ h3 {
 	color: rgba(27, 26, 23, 0.45);
 }
 
-.project-card .desk-card-meta span:last-child {
+.project-card .card-meta span:last-child {
 	display: inline-block;
 	transition: transform 0.35s var(--ease-out);
 }
 
-.project-card:hover .desk-card-meta span:last-child {
+.project-card:hover .card-meta span:last-child {
 	transform: translate(3px, -3px);
 }
 
-/* ————— Projects desk (2b) ————— */
-.desk {
-	position: relative;
-	min-height: 1110px;
-}
-
-.desk-card {
-	position: absolute;
-	display: block;
-	will-change: transform;
-}
-
-.desk-card-motion {
-	display: block;
-}
-
-.desk-note-list {
-	display: flex;
-	flex-direction: column;
-}
-
-.desk-note-row {
-	display: block;
-	font-size: 14px;
-	line-height: 1.55;
-	color: var(--ink);
-	padding: 10px 0;
-	border-top: 1px solid rgba(27, 26, 23, 0.14);
-	transition: transform 0.3s var(--ease-out);
-}
-
-.desk-note-row:hover {
-	transform: translateX(6px);
-}
-
-.desk-note-row span {
-	font-size: 12px;
-}
-
-.desk-card-inner {
+/* ————— Project card frame (Projects page) ————— */
+.card-inner {
 	position: relative;
 	display: block;
 	background: #fff;
@@ -648,102 +619,18 @@ h3 {
 	transition: box-shadow 0.35s;
 }
 
-.desk-card:hover .desk-card-inner {
-	box-shadow: 0 34px 70px -24px rgba(60, 52, 38, 0.5);
-}
-
-/* polaroids: fat white frame, extra chin, a strip of tape up top */
-.desk-card-polaroid .desk-card-inner {
-	padding: 12px 12px 20px;
-}
-
-.desk-card-photo {
+.card-photo {
 	width: 100%;
 	aspect-ratio: 4/3;
 	object-fit: cover;
 	margin-bottom: 14px;
 }
 
-.desk-tape {
-	position: absolute;
-	top: -13px;
-	left: 50%;
-	width: 96px;
-	height: 28px;
-	transform: translateX(-50%) rotate(-2.5deg);
-	background: rgba(238, 227, 204, 0.62);
-	border-left: 1px dashed rgba(27, 26, 23, 0.08);
-	border-right: 1px dashed rgba(27, 26, 23, 0.08);
-	box-shadow: 0 2px 5px rgba(27, 26, 23, 0.08);
-	pointer-events: none;
-}
-
-/* sticky notes: square-cut paper with a folded bottom-right corner */
-.desk-card-tint .desk-card-inner {
-	padding: 26px 26px 30px;
-	clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
-	box-shadow: 0 20px 40px -18px rgba(60, 52, 38, 0.45);
-}
-
-.desk-card-tint .desk-card-inner::after {
-	content: "";
-	position: absolute;
-	right: 0;
-	bottom: 0;
-	width: 22px;
-	height: 22px;
-	background: linear-gradient(315deg, transparent 50%, rgba(27, 26, 23, 0.13) 50%, rgba(27, 26, 23, 0.04) 78%, transparent 100%);
-	pointer-events: none;
-}
-
-.desk-card h3 {
-	font-size: clamp(20px, 1.9vw, 26px);
-	font-weight: 640;
-	letter-spacing: -0.02em;
-	margin-bottom: 8px;
-}
-
-.desk-card p {
-	font-size: 14px;
-	line-height: 1.6;
-	color: var(--ink-soft);
-	text-wrap: pretty;
-}
-
-.desk-card .desk-card-meta {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	margin-top: 14px;
-	font-family: var(--mono);
-	font-size: 10.5px;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: rgba(27, 26, 23, 0.45);
-}
-
-.desk-card-logo {
+.card-logo {
 	width: 40px;
 	height: 40px;
 	object-fit: contain;
 	margin-bottom: 16px;
-}
-
-@media (max-width: 900px) {
-	.desk {
-		min-height: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 28px;
-	}
-
-	.desk-card {
-		position: static;
-		transform: none !important;
-		width: 100% !important;
-		max-width: 420px;
-		margin: 0 auto;
-	}
 }
 
 /* ————— Footer (light) ————— */
