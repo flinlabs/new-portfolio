@@ -1,9 +1,7 @@
-import { experiences } from "@/data/experiences"
 import Reveal from "@/components/motion/Reveal"
-import ExperienceIndex from "@/components/home/ExperienceIndex"
-import ProjectsDesk from "@/components/home/ProjectsDesk"
-
-const expItems = experiences.map(({ slug, title, company, period, tag }) => ({ slug, title, company, period, tag }))
+import WorkIndex from "@/components/home/WorkIndex"
+import { TransitionLink } from "@/components/motion/PageTransition"
+import { selectedWork } from "@/lib/work"
 
 export default function Home() {
 	return (
@@ -61,29 +59,26 @@ export default function Home() {
 				</Reveal>
 			</section>
 
-			{/* Experience — first, most recent first */}
-			<section className="section container" id="experience" style={{ paddingTop: "clamp(48px, 6vw, 80px)" }}>
-				<div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 28 }}>
-					<Reveal>
-						<p className="label">Experience</p>
-					</Reveal>
-					<Reveal delay={0.1}>
-						<span className="label">2022 &rarr; 2026</span>
-					</Reveal>
-				</div>
-				<Reveal delay={0.05}>
-					<ExperienceIndex items={expItems} />
+			{/* Selected work: top internships and projects */}
+			<section className="section container" id="work" style={{ paddingTop: "clamp(48px, 6vw, 80px)" }}>
+				<Reveal>
+					<p className="label" style={{ marginBottom: 28 }}>
+						Selected work
+					</p>
 				</Reveal>
-			</section>
-
-			{/* Projects — the desk */}
-			<section className="section container" id="projects">
-				<div style={{ marginBottom: "clamp(36px, 5vw, 64px)" }}>
-					<Reveal as="h2" lines className="display-lg">
-						Projects
-					</Reveal>
-				</div>
-				<ProjectsDesk />
+				<Reveal delay={0.05}>
+					<WorkIndex items={selectedWork} />
+				</Reveal>
+				<Reveal delay={0.1}>
+					<div className="work-more">
+						<TransitionLink href="/experience" className="link-underline">
+							All experience &rarr;
+						</TransitionLink>
+						<TransitionLink href="/projects" className="link-underline">
+							All projects &rarr;
+						</TransitionLink>
+					</div>
+				</Reveal>
 			</section>
 		</main>
 	)

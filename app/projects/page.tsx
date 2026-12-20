@@ -36,16 +36,16 @@ export default function ProjectsPage() {
 							className="project-card"
 							style={{ "--wash": slugWash[p.slug] ?? pastels[i % pastels.length] } as React.CSSProperties}
 						>
-							<span className="desk-card-inner" style={{ display: "block", background: "#fff" }}>
+							<span className="card-inner" style={{ display: "block", background: "#fff" }}>
 								<span className="card-wash" aria-hidden="true" />
 								{p.images?.[0] ? (
-									<Image src={p.images[0]} alt={p.title} width={800} height={600} className="desk-card-photo" />
+									<Image src={p.images[0]} alt={p.title} width={800} height={600} className="card-photo" />
 								) : (
-									p.thumbnail && <Image src={p.thumbnail} alt="" width={40} height={40} className="desk-card-logo" />
+									p.thumbnail && <Image src={p.thumbnail} alt="" width={40} height={40} className="card-logo" />
 								)}
 								<h3>{p.title}</h3>
 								<p>{p.summary}</p>
-								<span className="desk-card-meta">
+								<span className="card-meta">
 									<span>{p.period}</span>
 									<span>&#8599;</span>
 								</span>

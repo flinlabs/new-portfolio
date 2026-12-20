@@ -5,33 +5,21 @@ import Image from "next/image"
 import { TransitionLink } from "@/components/motion/PageTransition"
 import { Chip } from "@/components/TagChips"
 
-export type ExperienceItem = {
-	slug: string
-	title: string
-	company: string
+// One row in a work list. Experience rows and project rows share this shape so
+// the home page can mix internships and projects in one list.
+export type WorkItem = {
+	key: string
+	href: string
 	period: string
+	title: string
+	subtitle: string
 	tag: string
+	color: string
+	image: string
+	// screenshots are shown whole on a pastel ground; photos fill the frame
+	fit?: "cover" | "contain"
+	caption: string
 }
-
-const pastels = [
-	["var(--lav)", "var(--lav-ink)"],
-	["var(--powder)", "var(--powder-ink)"],
-	["var(--butter)", "var(--butter-ink)"],
-	["var(--mint)", "var(--mint-ink)"],
-	["var(--blush)", "var(--blush-ink)"],
-]
-
-// pinned per company so colors survive reordering; new slugs fall back to the cycle
-const slugColor: Record<string, string> = {
-	esrt: "var(--mint)",
-	skydeck: "var(--powder)",
-	cgp: "var(--blush)",
-	loeb: "var(--lav)",
-	"link-multifamily": "var(--sand)",
-	aquameridian: "var(--butter)",
-}
-
-const colorFor = (slug: string, i: number) => slugColor[slug] ?? pastels[i % pastels.length][0]
 
 const seasons: Record<string, string> = {
 	Dec: "Winter", Jan: "Winter", Feb: "Winter",
@@ -40,20 +28,20 @@ const seasons: Record<string, string> = {
 	Sep: "Fall", Oct: "Fall", Nov: "Fall",
 }
 
-function seasonOf(period: string) {
+export function seasonOf(period: string) {
 	const month = period.match(/Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/)?.[0]
 	const year = period.match(/20\d\d/)?.[0] ?? ""
 	const season = month ? seasons[month] : ""
 	return `${season} ${year}${period.includes("Present") ? " —" : ""}`.trim()
 }
 
-export default function ExperienceIndex({ items, compact = false }: { items: ExperienceItem[]; compact?: boolean }) {
+export default function WorkIndex({ items, compact = false }: { items: WorkItem[]; compact?: boolean }) {
 	const [active, setActive] = useState(0)
 	const current = items[active]
 	const previewRef = useRef<HTMLDivElement>(null)
 	const listRef = useRef<HTMLDivElement>(null)
 
-	// cursor-following 3D tilt on each row, same physics family as the desk
+	// cursor-following 3D tilt on each row
 	useEffect(() => {
 		const list = listRef.current
 		if (!list) return
@@ -97,23 +85,23 @@ export default function ExperienceIndex({ items, compact = false }: { items: Exp
 	return (
 		<div className={compact ? undefined : "exp-layout"}>
 			<div ref={listRef} className="exp-list">
-				{items.map((exp, i) => (
+				{items.map((item, i) => (
 					<TransitionLink
-						key={exp.slug}
-						href={`/experience/${exp.slug}`}
+						key={item.key}
+						href={item.href}
 						className="exp-row"
 						onNavigate={() => setActive(i)}
 					>
-						<span className="exp-row-flood" style={{ background: colorFor(exp.slug, i) }} aria-hidden="true" />
+						<span className="exp-row-flood" style={{ background: item.color }} aria-hidden="true" />
 						<span className="exp-row-year" onPointerEnter={() => setActive(i)}>
-							{seasonOf(exp.period)}
+							{seasonOf(item.period)}
 						</span>
 						<span onPointerEnter={() => setActive(i)}>
-							<span className="exp-row-role">{exp.title}</span>
-							<span className="exp-row-company">{exp.company}</span>
+							<span className="exp-row-role">{item.title}</span>
+							<span className="exp-row-company">{item.subtitle}</span>
 						</span>
 						<span className="exp-row-tags">
-							{exp.tag
+							{item.tag
 								.split(/\s*[·•]\s*/)
 								.slice(0, 2)
 								.map(t => (
@@ -127,20 +115,18 @@ export default function ExperienceIndex({ items, compact = false }: { items: Exp
 			{!compact && (
 			<div ref={previewRef} className="exp-preview" aria-hidden="true">
 				<div className="exp-preview-inner">
-					{items.map((exp, i) => (
+					{items.map((item, i) => (
 						<div
-							key={exp.slug}
-							className={`exp-preview-slide ${i === active ? "is-active" : ""}`}
-							style={{ background: colorFor(exp.slug, i) }}
+							key={item.key}
+							className={`exp-preview-slide ${i === active ? "is-active" : ""} ${item.fit === "contain" ? "is-screenshot" : ""}`}
+							style={{ background: item.color }}
 						>
-							<Image src={`/${exp.slug}-photo.jpg`} alt="" fill sizes="(max-width: 900px) 92vw, 480px" style={{ objectFit: "cover" }} />
+							<Image src={item.image} alt="" fill sizes="(max-width: 900px) 92vw, 480px" style={{ objectFit: item.fit ?? "cover" }} />
 						</div>
 					))}
 				</div>
 				<div className="exp-preview-caption">
-					<span>
-						{current.company.split("(")[0].trim()} &middot; {current.period}
-					</span>
+					<span>{current.caption}</span>
 					<span>
 						{String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
 					</span>
