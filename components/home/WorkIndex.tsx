@@ -31,8 +31,9 @@ const seasons: Record<string, string> = {
 export function seasonOf(period: string) {
 	const month = period.match(/Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/)?.[0]
 	const year = period.match(/20\d\d/)?.[0] ?? ""
+	if (period.includes("Present")) return `Since ${year}`
 	const season = month ? seasons[month] : ""
-	return `${season} ${year}${period.includes("Present") ? " —" : ""}`.trim()
+	return `${season} ${year}`.trim()
 }
 
 export default function WorkIndex({ items, compact = false }: { items: WorkItem[]; compact?: boolean }) {
