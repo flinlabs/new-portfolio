@@ -327,8 +327,8 @@ export default function LeaseModal({ leaseId, onClose, askAbout }) {
                           <div style={{ fontSize: 13, fontWeight: 600, color: C.text }}>{o.name}</div>
                           <div style={{ fontSize: "11.5px", color: "#666", marginTop: 2, lineHeight: 1.45 }}>{o.terms}</div>
                           <div style={{ display: "flex", gap: 16, marginTop: 7, fontSize: 11, flexWrap: "wrap" }}>
-                            <span style={{ color: C.muted }}>Notice: <span style={{ color: C.text, fontFamily: MONO }}>{o.notice}</span></span>
-                            <span style={{ color: C.muted }}>Deadline: <span style={{ color: o.deadline !== "\u2014" ? C.amber : C.text, fontFamily: MONO }}>{o.deadline}</span></span>
+                            <span style={{ color: C.muted }}>Notice <span style={{ color: C.text, fontFamily: MONO }}>{o.notice}</span></span>
+                            <span style={{ color: C.muted }}>Deadline <span style={{ color: o.deadline !== "\u2014" ? C.amber : C.text, fontFamily: MONO }}>{o.deadline}</span></span>
                           </div>
                         </div>
                         <button onClick={() => { onClose(); askAbout(`What is the notice window and deadline for ${L.tenant}'s ${o.name} option?`, L.property_short); }}

@@ -16,108 +16,118 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
 	const next = experiences[(index + 1) % experiences.length]
 
 	return (
-		<main className="container" style={{ position: "relative" }}>
-			<div className="exp-snapshot" aria-hidden="true">
-				<span className="snap-tape snap-tape-l" />
-				<span className="snap-tape snap-tape-r" />
-				{/* eslint-disable-next-line @next/next/no-img-element */}
-				<img src={`/${exp.slug}-photo.jpg`} alt="" />
-			</div>
-			<div className="page-head" style={{ maxWidth: 900 }}>
-				<Reveal>
-					<TransitionLink href="/experience" className="back-link">
-						<span aria-hidden="true">&larr;</span> Experience
-					</TransitionLink>
-				</Reveal>
-				<Reveal delay={0.05}>
-					<TagChips tag={exp.tag} />
-				</Reveal>
-				<Reveal as="h1" lines className="display-lg" delay={0.1} style={{ marginTop: 24 }}>
-					{exp.company}
-				</Reveal>
-				<Reveal delay={0.2}>
-					<p style={{ fontSize: "clamp(17px, 1.8vw, 21px)", fontWeight: 520, marginTop: 16, color: "var(--ink-soft)" }}>
-						{exp.title}
-					</p>
-				</Reveal>
-				<Reveal delay={0.28}>
-					<div className="page-head-meta">
-						<span>{exp.period}</span>
-					</div>
-					{(exp.website || exp.related) && (
-						<div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 24 }}>
-							{exp.related && (
-								<TransitionLink href={exp.related.href} className="chip" style={{ background: "var(--mint)", color: "var(--mint-ink)" }}>
-									{exp.related.label} project &#8599;
-								</TransitionLink>
-							)}
-							{exp.website && (
-								<a href={exp.website} target="_blank" rel="noopener noreferrer" className="chip" style={{ background: "var(--lav)", color: "var(--lav-ink)" }}>
-									{exp.websiteLabel} &#8599;
-								</a>
-							)}
+		<main className="container">
+			<div className="detail">
+				<div className="page-head">
+					<Reveal>
+						<TransitionLink href="/experience" className="back-link">
+							<span aria-hidden="true">&larr;</span> Experience
+						</TransitionLink>
+					</Reveal>
+					<Reveal delay={0.05}>
+						<TagChips tag={exp.tag} />
+					</Reveal>
+					<Reveal as="h1" lines className="display-lg" delay={0.1} style={{ marginTop: 24 }}>
+						{exp.company}
+					</Reveal>
+					<Reveal delay={0.2}>
+						<p className="page-head-sub">{exp.title}</p>
+					</Reveal>
+				</div>
+
+				<aside className="detail-aside" aria-label="Details">
+					<Reveal delay={0.15} className="detail-top">
+						<div className="detail-photo">
+							<span className="snap-tape snap-tape-l" aria-hidden="true" />
+							<span className="snap-tape snap-tape-r" aria-hidden="true" />
+							{/* eslint-disable-next-line @next/next/no-img-element */}
+							<img src={`/${exp.slug}-photo.jpg`} alt="" />
 						</div>
+						<dl className="detail-facts">
+							<div>
+								<dt>When</dt>
+								<dd>{exp.period}</dd>
+							</div>
+							{(exp.website || exp.related) && (
+								<div>
+									<dt>Links</dt>
+									<dd className="detail-links">
+										{exp.related && (
+											<TransitionLink href={exp.related.href} className="link-underline">
+												{exp.related.label} project &rarr;
+											</TransitionLink>
+										)}
+										{exp.website && (
+											<a href={exp.website} target="_blank" rel="noopener noreferrer" className="link-underline">
+												{exp.websiteLabel} &#8599;
+											</a>
+										)}
+									</dd>
+								</div>
+							)}
+						</dl>
+					</Reveal>
+					{exp.skills && exp.skills.length > 0 && (
+						<Reveal delay={0.2} className="detail-extra">
+							<dl className="detail-facts">
+								<div>
+									<dt>Skills</dt>
+									<dd className="detail-chips">
+										{exp.skills.map(s => (
+											<span key={s} className="chip">
+												{s}
+											</span>
+										))}
+									</dd>
+								</div>
+							</dl>
+						</Reveal>
 					)}
-				</Reveal>
-			</div>
+				</aside>
 
-			<div className="article">
-				<Reveal className="article-section">
-					<h2>Overview</h2>
-					<p>{exp.overview}</p>
-				</Reveal>
-
-				<Reveal className="article-section">
-					<h2>Role</h2>
-					<ul className="article-list">
-						{exp.responsibilities.map(r => (
-							<li key={r}>{r}</li>
-						))}
-					</ul>
-				</Reveal>
-
-				<Reveal className="article-section">
-					<h2>Results</h2>
-					<ul className="article-list">
-						{exp.achievements.map(a => (
-							<li key={a}>{a}</li>
-						))}
-					</ul>
-				</Reveal>
-
-				{exp.challenges && exp.challenges.length > 0 && (
+				<div className="article">
 					<Reveal className="article-section">
-						<h2>Challenges</h2>
+						<h2>Overview</h2>
+						<p>{exp.overview}</p>
+					</Reveal>
+
+					<Reveal className="article-section">
+						<h2>Role</h2>
 						<ul className="article-list">
-							{exp.challenges.map(c => (
-								<li key={c}>{c}</li>
+							{exp.responsibilities.map(r => (
+								<li key={r}>{r}</li>
 							))}
 						</ul>
 					</Reveal>
-				)}
 
-				{exp.featured && (
 					<Reveal className="article-section">
-						<h2>Presentation</h2>
-						<p style={{ fontFamily: "var(--mono)", fontSize: 12.5, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--ink-soft)", marginBottom: 14 }}>
-							{exp.featured.title}
-						</p>
-						<p>{exp.featured.body}</p>
-					</Reveal>
-				)}
-
-				{exp.skills && exp.skills.length > 0 && (
-					<Reveal className="article-section">
-						<h2>Skills</h2>
-						<div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-							{exp.skills.map(s => (
-								<span key={s} className="chip">
-									{s}
-								</span>
+						<h2>Results</h2>
+						<ul className="article-list">
+							{exp.achievements.map(a => (
+								<li key={a}>{a}</li>
 							))}
-						</div>
+						</ul>
 					</Reveal>
-				)}
+
+					{exp.challenges && exp.challenges.length > 0 && (
+						<Reveal className="article-section">
+							<h2>Challenges</h2>
+							<ul className="article-list">
+								{exp.challenges.map(c => (
+									<li key={c}>{c}</li>
+								))}
+							</ul>
+						</Reveal>
+					)}
+
+					{exp.featured && (
+						<Reveal className="article-section">
+							<h2>Presentation</h2>
+							<p className="article-kicker">{exp.featured.title}</p>
+							<p>{exp.featured.body}</p>
+						</Reveal>
+					)}
+				</div>
 			</div>
 
 			<TransitionLink href={`/experience/${next.slug}`} className="next-link">

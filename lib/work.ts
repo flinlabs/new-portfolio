@@ -22,8 +22,8 @@ const projectColor: Record<string, string> = {
 
 // How each project reads in a work list, next to internships.
 const projectRow: Record<string, { subtitle: string; image: string; fit: "cover" | "contain" }> = {
-	"morimens-team-builder": { subtitle: "Personal project", image: "/morimens-team.png", fit: "contain" },
-	complens: { subtitle: "Founder", image: "/complens-app.png", fit: "contain" },
+	"morimens-team-builder": { subtitle: "Personal project", image: "/morimens-team.webp", fit: "contain" },
+	complens: { subtitle: "Founder", image: "/complens-app.webp", fit: "contain" },
 	characters: { subtitle: "Character art and design", image: "/oc-naru-clover.webp", fit: "cover" },
 }
 

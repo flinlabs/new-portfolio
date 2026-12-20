@@ -20,6 +20,16 @@ const slugWash: Record<string, string> = {
 	"urchin-camera": "var(--blush)",
 }
 
+// Wide, horizontal cards. In three columns both span two columns, which with
+// five regular cards fills three full rows (2+1, 1+2, 1+1+1). In two columns
+// only the lead card spans, which keeps the rows full there too.
+const features: Record<string, string> = {
+	complens: "project-cell is-feature is-lead",
+	"lease-intelligence": "project-cell is-feature",
+}
+
+const featureClass = (slug: string) => features[slug] ?? "project-cell"
+
 export default function ProjectsPage() {
 	return (
 		<main className="container" style={{ minHeight: "70dvh" }}>
@@ -30,13 +40,13 @@ export default function ProjectsPage() {
 			</div>
 			<div className="project-grid">
 				{projects.map((p, i) => (
-					<Reveal key={p.slug} delay={i * 0.06}>
+					<Reveal key={p.slug} delay={i * 0.06} className={featureClass(p.slug)}>
 						<TransitionLink
 							href={`/projects/${p.slug}`}
 							className="project-card"
 							style={{ "--wash": slugWash[p.slug] ?? pastels[i % pastels.length] } as React.CSSProperties}
 						>
-							<span className="card-inner" style={{ display: "block", background: "#fff" }}>
+							<span className="card-inner">
 								<span className="card-wash" aria-hidden="true" />
 								{p.images?.[0] ? (
 									<Image src={p.images[0]} alt={p.title} width={800} height={600} className="card-photo" />
