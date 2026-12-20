@@ -44,7 +44,7 @@ export default function Nav() {
 		<>
 			<header className={`site-nav ${scrolled ? "is-scrolled" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
 				<div className="container site-nav-inner">
-					<TransitionLink href="/" label="Faye Lin" className="site-nav-wordmark">
+					<TransitionLink href="/" className="site-nav-wordmark">
 						<Motif size={38} strokeWidth={3} />
 						Faye Lin
 					</TransitionLink>
@@ -54,7 +54,6 @@ export default function Nav() {
 							<TransitionLink
 								key={href}
 								href={href}
-								label={label}
 								className="label link-underline"
 								aria-current={isActive(href) ? "page" : undefined}
 							>
@@ -65,7 +64,7 @@ export default function Nav() {
 
 					<div className="nav-cta">
 						<Magnetic>
-							<TransitionLink href="/contact" label="Contact" className="btn btn-dark" style={{ padding: "11px 24px" }}>
+							<TransitionLink href="/contact" className="btn btn-dark" style={{ padding: "11px 24px" }}>
 								Let&rsquo;s talk
 							</TransitionLink>
 						</Magnetic>
@@ -106,7 +105,6 @@ function MobileMenu({ pathname, onClose }: { pathname: string; onClose: () => vo
 					<div key={href} style={{ overflow: "hidden" }}>
 						<TransitionLink
 							href={href}
-							label={label}
 							onNavigate={onClose}
 							className="mobile-menu-link"
 							aria-current={pathname === href ? "page" : undefined}

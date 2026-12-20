@@ -22,7 +22,7 @@ export default function SmoothScroll() {
 		lenis.on("scroll", ScrollTrigger.update)
 		// Keep gsap's default lag smoothing: without it, long main-thread blocks
 		// (hydration, WebGL shader compile) fast-forward every running timeline,
-		// which visibly skips the preloader and page transitions.
+		// which visibly skips running animations.
 		const tick = (time: number) => lenis.raf(time * 1000)
 		gsap.ticker.add(tick)
 

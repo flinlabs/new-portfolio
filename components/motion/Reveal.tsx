@@ -29,12 +29,12 @@ export default function Reveal({ children, lines = false, delay = 0, className, 
 		let cancelled = false
 		const ctx = gsap.context(() => {}, el)
 
-		if (!lines) gsap.set(el, { autoAlpha: 0, y: 28 })
+		if (!lines) gsap.set(el, { autoAlpha: 0, y: 20 })
 		else gsap.set(el, { autoAlpha: 0 })
 
 		const build = async () => {
-			// Hold until the curtain (or preloader) has actually lifted, so
-			// entrance animations never play hidden behind it.
+			// Hold until a page transition has finished fading in, so
+			// entrance animations never play while the page is hidden.
 			await Promise.all([navGate(), document.fonts.ready])
 			if (cancelled) return
 			ctx.add(() => {
@@ -50,8 +50,8 @@ export default function Reveal({ children, lines = false, delay = 0, className, 
 						onSplit: self =>
 							gsap.from(self.lines, {
 								yPercent: 115,
-								duration: 0.9,
-								stagger: 0.08,
+								duration: 0.7,
+								stagger: 0.06,
 								delay,
 								ease: "power4.out",
 								scrollTrigger: { trigger: el, start: "top 88%", once: true },
@@ -61,7 +61,7 @@ export default function Reveal({ children, lines = false, delay = 0, className, 
 					gsap.to(el, {
 						autoAlpha: 1,
 						y: 0,
-						duration: 0.85,
+						duration: 0.6,
 						delay,
 						ease: "power3.out",
 						scrollTrigger: { trigger: el, start: "top 90%", once: true },

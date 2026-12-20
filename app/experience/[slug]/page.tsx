@@ -25,7 +25,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
 			</div>
 			<div className="page-head" style={{ maxWidth: 900 }}>
 				<Reveal>
-					<TransitionLink href="/experience" label="Experience" className="back-link">
+					<TransitionLink href="/experience" className="back-link">
 						<span aria-hidden="true">&larr;</span> Experience
 					</TransitionLink>
 				</Reveal>
@@ -47,7 +47,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
 					{(exp.website || exp.related) && (
 						<div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 24 }}>
 							{exp.related && (
-								<TransitionLink href={exp.related.href} label={exp.related.label} className="chip" style={{ background: "var(--mint)", color: "var(--mint-ink)" }}>
+								<TransitionLink href={exp.related.href} className="chip" style={{ background: "var(--mint)", color: "var(--mint-ink)" }}>
 									{exp.related.label} project &#8599;
 								</TransitionLink>
 							)}
@@ -120,7 +120,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
 				)}
 			</div>
 
-			<TransitionLink href={`/experience/${next.slug}`} label={next.company} className="next-link">
+			<TransitionLink href={`/experience/${next.slug}`} className="next-link">
 				<span className="label" style={{ display: "block", marginBottom: 12 }}>
 					Next role
 				</span>

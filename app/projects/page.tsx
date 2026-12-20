@@ -33,7 +33,6 @@ export default function ProjectsPage() {
 					<Reveal key={p.slug} delay={i * 0.06}>
 						<TransitionLink
 							href={`/projects/${p.slug}`}
-							label={p.title}
 							className="project-card"
 							style={{ "--wash": slugWash[p.slug] ?? pastels[i % pastels.length] } as React.CSSProperties}
 						>

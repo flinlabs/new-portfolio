@@ -101,7 +101,6 @@ export default function ExperienceIndex({ items, compact = false }: { items: Exp
 					<TransitionLink
 						key={exp.slug}
 						href={`/experience/${exp.slug}`}
-						label={exp.company}
 						className="exp-row"
 						onNavigate={() => setActive(i)}
 					>
