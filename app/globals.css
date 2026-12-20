@@ -519,6 +519,11 @@ h3 {
 	height: calc(100% - 32px) !important;
 }
 
+/* inline polaroids on phones (see the 900px block); hidden on wide screens */
+.exp-row-thumb {
+	display: none;
+}
+
 .work-more {
 	display: flex;
 	flex-wrap: wrap;
@@ -896,6 +901,54 @@ h3 {
 	.exp-row-tags {
 		grid-column: 2;
 		justify-content: flex-start;
+	}
+
+	/* the row lets its polaroid's tape and shadow show */
+	.exp-layout .exp-row {
+		overflow: visible;
+		padding-top: 34px;
+	}
+
+	.exp-row-thumb {
+		display: block;
+		grid-column: 1 / -1;
+		position: relative;
+		background: #fff;
+		padding: 8px 8px 22px;
+		margin-bottom: 4px;
+		box-shadow: 0 18px 36px -22px rgba(60, 52, 38, 0.45);
+		transform: rotate(-1.2deg);
+	}
+
+	.exp-row:nth-child(even) .exp-row-thumb {
+		transform: rotate(1.1deg);
+	}
+
+	/* a strip of tape across the top edge */
+	.exp-row-thumb::before {
+		content: "";
+		position: absolute;
+		z-index: 2;
+		top: -12px;
+		left: 50%;
+		width: 88px;
+		height: 24px;
+		transform: translateX(-50%) rotate(-2.5deg);
+		background: rgba(238, 227, 204, 0.72);
+		box-shadow: 0 2px 5px rgba(27, 26, 23, 0.08);
+	}
+
+	.exp-row-thumb-frame {
+		position: relative;
+		display: block;
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+	}
+
+	.exp-row-thumb.is-screenshot img {
+		inset: 10px !important;
+		width: calc(100% - 20px) !important;
+		height: calc(100% - 20px) !important;
 	}
 }
 
