@@ -5,7 +5,7 @@ export default function Footer() {
 	return (
 		<footer className="site-footer">
 			<div className="container footer-main">
-				<p className="label">Open to internships and builds</p>
+				<p className="label">Open to internships</p>
 				<TransitionLink href="/contact" label="Contact" className="footer-cta">
 					Let&rsquo;s talk <span className="footer-cta-arrow">&#8599;</span>
 				</TransitionLink>

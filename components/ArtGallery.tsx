@@ -130,7 +130,7 @@ export default function ArtGallery({ images, context }: { images: GalleryImage[]
 									{text}
 									{links.length > 0 && (
 										<>
-											{" Originals: "}
+											{" Based on "}
 											{links.map((x, j) => (
 												<span key={x.src}>
 													{j > 0 && " \u00b7 "}

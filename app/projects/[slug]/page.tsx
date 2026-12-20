@@ -22,7 +22,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 			<div className="page-head" style={{ maxWidth: 900 }}>
 				<Reveal>
 					<TransitionLink href="/projects" label="Projects" className="back-link">
-						<span aria-hidden="true">&larr;</span> Back to projects
+						<span aria-hidden="true">&larr;</span> Projects
 					</TransitionLink>
 				</Reveal>
 				<Reveal delay={0.05}>
@@ -65,11 +65,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
 				{slug === "lease-intelligence" && (
 					<Reveal className="article-section">
-						<h2>Sandbox demo</h2>
+						<h2>Demo</h2>
 						<p>
-							The actual app, running entirely in your browser on a small fabricated portfolio. Every
-							tenant, address, and figure is invented. Ask a question and get a cited answer, or open the
-							dashboard and click into a lease for its full abstract.
+							This is the real app, running in your browser on fabricated data. Every tenant, address,
+							and figure is invented. Ask a question, or open the dashboard and click a lease to see its
+							abstract.
 						</p>
 						<div className="demo-breakout">
 							<iframe
@@ -100,7 +100,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
 				{project.problem && (
 					<Reveal className="article-section">
-						<h2>The problem</h2>
+						<h2>Problem</h2>
 						<p>{project.problem}</p>
 					</Reveal>
 				)}
@@ -118,7 +118,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
 				{project.outcomes && (
 					<Reveal className="article-section">
-						<h2>Outcomes</h2>
+						<h2>Results</h2>
 						<ul className="article-list">
 							{project.outcomes.map(o => (
 								<li key={o}>{o}</li>
@@ -139,14 +139,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
 				{project.awards && (
 					<Reveal className="article-section">
-						<h2>Recognition</h2>
+						<h2>Awards</h2>
 						<p>{project.awards}</p>
 					</Reveal>
 				)}
 
 				{project.tech && (
 					<Reveal className="article-section">
-						<h2>Stack &amp; tools</h2>
+						<h2>Stack</h2>
 						<p>{project.tech}</p>
 					</Reveal>
 				)}

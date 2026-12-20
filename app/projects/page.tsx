@@ -27,11 +27,6 @@ export default function ProjectsPage() {
 				<Reveal as="h1" lines className="display-lg">
 					Projects
 				</Reveal>
-				<Reveal delay={0.15}>
-					<p className="body-lg muted" style={{ marginTop: 18, maxWidth: "48ch" }}>
-						Everything I&rsquo;ve built and shipped, in one place. The desk on the home page keeps the highlights.
-					</p>
-				</Reveal>
 			</div>
 			<div className="project-grid">
 				{projects.map((p, i) => (

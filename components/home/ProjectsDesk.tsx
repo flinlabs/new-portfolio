@@ -102,7 +102,7 @@ export default function ProjectsDesk() {
 						<span className="desk-tape" aria-hidden="true" />
 						<Image src="/complens-app.png" alt="CompLens comp map view" width={1116} height={555} className="desk-card-photo" />
 						<h3>CompLens</h3>
-						<p>Type an address, get a rent comp memo: nearby multifamily ranked by rent per square foot, with demographics and a map. Building it solo right now.</p>
+						<p>CompLens is my real estate startup. Enter an address and it returns a rent comp memo with nearby multifamily properties ranked by rent per square foot, demographics, and a map.</p>
 						<span className="desk-card-meta">
 							<span>2026 &middot; Berkeley</span>
 							<Motif size={26} strokeWidth={3.4} className="desk-stamp" />
@@ -124,7 +124,7 @@ export default function ProjectsDesk() {
 						<span className="desk-tape" aria-hidden="true" />
 						<Image src="/walsea-rov.jpg" alt="The WAL-SEA ROV on deck" width={800} height={600} className="desk-card-photo" />
 						<h3>WAL-SEA</h3>
-						<p>The three-year research project that made me an IEEE-published author, with seven ocean deployments behind the paper.</p>
+						<p>Three years of kelp forest restoration research, tested across seven ocean deployments and published in IEEE Xplore.</p>
 						<span className="desk-card-meta">
 							<span>2021&ndash;24 &middot; Monterey Bay</span>
 							<Motif size={26} strokeWidth={3.4} className="desk-stamp" />
@@ -145,7 +145,7 @@ export default function ProjectsDesk() {
 					<span className="desk-card-inner" style={{ background: "var(--lav)" }}>
 						<Image src="/candi-logo.png" alt="" width={40} height={40} className="desk-card-logo" />
 						<h3>CANDI</h3>
-						<p>A Chrome extension that scores a LinkedIn profile against a job description while you read it. Screening dropped from 25&ndash;30 minutes to 12&ndash;15.</p>
+						<p>A recruiting tool I built for CGP Group that scores a LinkedIn profile against a job description. It cut screening time per candidate from 25&ndash;30 minutes to 12&ndash;15.</p>
 						<span className="desk-card-meta">
 							<span>2025 &middot; Shanghai</span>
 							<span>&#8599;</span>
@@ -167,7 +167,7 @@ export default function ProjectsDesk() {
 						<span className="desk-tape" aria-hidden="true" />
 						<Image src="/lease-intelligence-app.png" alt="Lease Intelligence dashboard" width={1600} height={1200} className="desk-card-photo" />
 						<h3>Lease Intelligence</h3>
-						<p>Ask 880 leases a question, get a cited answer back. Its page runs the real app as a sandbox demo on dummy data.</p>
+						<p>An AI RAG system I built at Empire State Realty Trust. It answers questions about 880 commercial leases and cites the source lease for each answer. The project page includes a live demo.</p>
 						<span className="desk-card-meta">
 							<span>2026 &middot; ESRT, New York</span>
 							<Motif size={26} strokeWidth={3.4} className="desk-stamp" />
@@ -189,7 +189,7 @@ export default function ProjectsDesk() {
 						<span className="desk-tape" aria-hidden="true" />
 						<Image src="/morimens-team.png" alt="Morimens Team Builder lineup board" width={1600} height={1000} className="desk-card-photo" />
 						<h3>Morimens Team Builder</h3>
-						<p>A deterministic team optimizer for the gacha RPG I play: five D-Tide teams, zero shared units, from what you actually own.</p>
+						<p>A fan-made tool for the gacha RPG Morimens that builds teams from a player&rsquo;s roster and recommends where to invest next.</p>
 						<span className="desk-card-meta">
 							<span>2026 &middot; Ongoing</span>
 							<Motif size={26} strokeWidth={3.4} className="desk-stamp" />
@@ -210,7 +210,11 @@ export default function ProjectsDesk() {
 					<span className="desk-card-inner" style={{ background: "var(--butter)" }}>
 						<Image src="/esrt-logo.png" alt="" width={40} height={40} className="desk-card-logo" />
 						<h3>Empire State Realty Trust</h3>
-						<p>AI tools intern for the landlord of the Empire State Building: LOC expiry alerts, Harvey lease abstracts, and the Lease Intelligence prototype.</p>
+						<p>
+							As an AI Tools Intern on the Lease Administration team, I built lease abstraction automations in Harvey AI that are
+							already approved for external auditor use. I also built Lease Intelligence, an AI RAG system that answers questions
+							about the company&rsquo;s 880 leases.
+						</p>
 						<span className="desk-card-meta">
 							<span>Summer 2026 &middot; New York</span>
 							<span>&#8599;</span>
@@ -219,31 +223,31 @@ export default function ProjectsDesk() {
 				</span>
 			</TransitionLink>
 
-			{/* Also on the pile: sand note */}
+			{/* More work: sand note */}
 			<div className="desk-card desk-card-tint" style={{ right: "4%", top: 860, width: "min(300px, 27%)", zIndex: 4 }} data-rot={1.6}>
 				<span className="desk-card-motion">
 					<span className="desk-card-inner" style={{ background: "var(--sand)" }}>
 						<span className="label" style={{ color: "var(--sand-ink)", display: "block", marginBottom: 14 }}>
-							Also on the pile
+							More work
 						</span>
 						<span className="desk-note-list">
 							<TransitionLink href="/experience/skydeck" label="Skyline" className="desk-note-row">
-								A voice agent that runs first qualification calls for CRE brokers <span>&#8599;</span>
+								Voice agent for broker qualification calls <span>&#8599;</span>
 							</TransitionLink>
 							<TransitionLink href="/experience/loeb" label="Loeb.nyc" className="desk-note-row">
-								Due diligence on seven startups at a NYC family office <span>&#8599;</span>
+								Due diligence on seven startups <span>&#8599;</span>
 							</TransitionLink>
 						</span>
 					</span>
 				</span>
 			</div>
 
-			{/* Recognition sticker */}
+			{/* Awards sticker */}
 			<div className="desk-card desk-card-tint" style={{ left: "38%", top: 810, width: "min(310px, 28%)", zIndex: 5 }} data-rot={-1.4}>
 				<span className="desk-card-motion">
 					<span className="desk-card-inner" style={{ background: "var(--mint)" }}>
 						<span className="label" style={{ color: "var(--mint-ink)", display: "block", marginBottom: 12 }}>
-							Recognition
+							Awards
 						</span>
 						<p style={{ color: "var(--ink)" }}>
 							ISEF Finalist &middot; Published in IEEE Xplore &middot; Regeneron STS Top 300 &middot; Broadcom

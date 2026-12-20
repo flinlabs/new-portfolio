@@ -37,8 +37,7 @@ export default function Contact() {
 				</Reveal>
 				<Reveal delay={0.2}>
 					<p className="body-lg muted" style={{ marginTop: 20, maxWidth: "44ch" }}>
-						If you have a role, a project, or a question, I&rsquo;d love to hear it.
-						Or email me directly at{" "}
+						For roles, projects, or questions, please use the form or email me at{" "}
 						<a href="mailto:f.lin@berkeley.edu" className="link-underline" style={{ color: "var(--ink)" }}>
 							f.lin@berkeley.edu
 						</a>

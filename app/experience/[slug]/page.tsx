@@ -26,7 +26,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
 			<div className="page-head" style={{ maxWidth: 900 }}>
 				<Reveal>
 					<TransitionLink href="/experience" label="Experience" className="back-link">
-						<span aria-hidden="true">&larr;</span> Back to experiences
+						<span aria-hidden="true">&larr;</span> Experience
 					</TransitionLink>
 				</Reveal>
 				<Reveal delay={0.05}>
@@ -48,7 +48,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
 						<div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 24 }}>
 							{exp.related && (
 								<TransitionLink href={exp.related.href} label={exp.related.label} className="chip" style={{ background: "var(--mint)", color: "var(--mint-ink)" }}>
-									Project: {exp.related.label} &#8599;
+									{exp.related.label} project &#8599;
 								</TransitionLink>
 							)}
 							{exp.website && (
@@ -68,7 +68,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
 				</Reveal>
 
 				<Reveal className="article-section">
-					<h2>What I did</h2>
+					<h2>Role</h2>
 					<ul className="article-list">
 						{exp.responsibilities.map(r => (
 							<li key={r}>{r}</li>
@@ -77,7 +77,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
 				</Reveal>
 
 				<Reveal className="article-section">
-					<h2>Highlights</h2>
+					<h2>Results</h2>
 					<ul className="article-list">
 						{exp.achievements.map(a => (
 							<li key={a}>{a}</li>
@@ -87,7 +87,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
 
 				{exp.challenges && exp.challenges.length > 0 && (
 					<Reveal className="article-section">
-						<h2>What was hard</h2>
+						<h2>Challenges</h2>
 						<ul className="article-list">
 							{exp.challenges.map(c => (
 								<li key={c}>{c}</li>
@@ -98,7 +98,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
 
 				{exp.featured && (
 					<Reveal className="article-section">
-						<h2>Featured presentation</h2>
+						<h2>Presentation</h2>
 						<p style={{ fontFamily: "var(--mono)", fontSize: 12.5, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--ink-soft)", marginBottom: 14 }}>
 							{exp.featured.title}
 						</p>
